@@ -15,19 +15,23 @@
 - 透传 SSE 流式响应
 
 ## 架构
-DeepSeek Harness (本机)
-│ POST /v1/responses
-▼
-┌───────────────────────────┐
-│ Xingchi Codex Proxy │
-│ 127.0.0.1:8000 │
-│ ├─ 抓包日志（脱敏） │
-│ ├─ 识别 DSH 请求 │
-│ └─ 头/体改写为 Codex 形态 │
-└───────────────────────────┘
-│ 重写后的请求
-▼
-api.xingchiapi.com
+
+```mermaid
+flowchart LR
+    DSH["DeepSeek Harness<br/>(本机)"] -->|POST /v1/responses| Proxy
+
+    subgraph Proxy["Xingchi Codex Proxy · 127.0.0.1:8000"]
+        direction TB
+        A["抓包日志（脱敏）"]
+        B["识别 DSH 请求"]
+        C["头/体改写为 Codex 形态"]
+    end
+
+    Proxy -->|重写后的请求| Upstream["api.xingchiapi.com"]
+```
+
+可选地，代理前面可以再挂一层多账号分发（如 sub2api）或你自己的后端服务，
+见下文「集成与部署」。
 
 text
 
